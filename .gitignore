@@ -1,0 +1,27 @@
+# macOS
+.DS_Store
+._*
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# 打包产物 / 编译产物（用 build_app.sh、tools/build_screentool.sh 重建）
+*.app/
+build/
+dist/
+tools/ScreenTool
+
+# 运行期临时文件（截图、标注图、日志）
+*.log
+wx_*.png
+tigrab_*.png
+seatvision_shot.png
+seatvision_diag*.png
+
+# 本地私有状态（都在 ~/ 下，这里兜底防止误放进仓库）
+.ti_*.json
+.ti_wxcal.json
