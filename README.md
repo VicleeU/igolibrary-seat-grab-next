@@ -1,4 +1,7 @@
-# 图书馆抢座 NEXT（V0.7）
+# 图书馆抢座 NEXT（Library Seat Grab NEXT）V0.7
+
+**English name: Library Seat Grab NEXT** — a macOS tool that watches free seats in a library
+seat-booking system and grabs one automatically (`library seat grab` / `seat reservation` / `seat booking`).
 
 macOS 上的图书馆座位预约助手：空座监控、自动抢座、界面识别（零请求）选座、选座成功闹铃。
 免抓包，扫码登录，点击动作在微信窗口里用真实鼠标事件完成。
