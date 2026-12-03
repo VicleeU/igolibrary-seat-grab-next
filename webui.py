@@ -2278,7 +2278,7 @@ def ui_pick_lib(lib_ids):
     return hit or geo
 
 
-def run_grab(stop, task, lib_ids, want, interval=2, cond=1, cond_val="", include_nb=False, ban=None, cooldown=None, notify_only=False, detect="api", ui_rows="", ui_cols="", ui_cells=""):
+def run_grab(stop, task, lib_ids, want, interval=1, cond=1, cond_val="", include_nb=False, ban=None, cooldown=None, notify_only=False, detect="api", ui_rows="", ui_cols="", ui_cells=""):
     is_ui = (detect == "ui")
     cookie = resolve_cookie()
     if not cookie and not is_ui:
@@ -3252,9 +3252,9 @@ def api_grab_start():
         return jsonify({"ok": False, "message": "请至少选择一个场馆"})
 
     try:
-        interval = float(d.get("interval", 2))
+        interval = float(d.get("interval", 1))
     except (TypeError, ValueError):
-        interval = 2
+        interval = 1
     interval = min(10.0, max(0.5, interval))
     cd = ti.Cooldown(every=d.get("cd_every", ti.COOLDOWN_EVERY),
                      lo=d.get("cd_min", ti.COOLDOWN_MIN),
@@ -4551,9 +4551,9 @@ PAGE = r"""<!DOCTYPE html>
       <div class="row" style="margin-top:12px;align-items:flex-end;gap:12px">
         <div style="flex:0 0 150px">
           <label class="f" style="margin-top:0">轮询间隔</label>
-          <input type="number" id="interval" value="2" min="0.5" max="10" step="0.1">
+          <input type="number" id="interval" value="1" min="0.5" max="10" step="0.1">
         </div>
-        <span class="hint" style="flex:1;margin-bottom:8px">默认 1.5s（实际 ±30% 随机波动）；越短越灵敏，但请求越频繁。</span>
+        <span class="hint" style="flex:1;margin-bottom:8px">默认 1s（实际 ±30% 随机波动）；越短越灵敏，但请求越频繁。</span>
       </div>
       <div class="row" style="margin-top:10px;align-items:flex-end;gap:10px">
         <div style="flex:0 0 118px">
@@ -4697,7 +4697,7 @@ PAGE = r"""<!DOCTYPE html>
           <label class="f" style="margin-top:0">轮询间隔（秒/轮，随机 ±30%）</label>
           <input type="number" id="swapInterval" value="2" min="0.5" max="30" step="0.1">
         </div>
-        <span class="hint" style="flex:1;margin-bottom:8px">默认 1.5s（实际 ±30% 随机波动）；越短越灵敏，但请求越频繁。</span>
+        <span class="hint" style="flex:1;margin-bottom:8px">默认 2s（实际 ±30% 随机波动）；越短越灵敏，但请求越频繁。</span>
       </div>
       <div class="row" style="margin-top:10px;align-items:flex-end;gap:10px">
         <div style="flex:0 0 118px">
@@ -5686,7 +5686,7 @@ function grabBody(notify){
     }
   }else if(!libs.length){ toast('请先勾选至少一个场馆'); return null; }
   const want=listItems('want');
-  const interval=parseFloat($('#interval').value)||1.5;
+  const interval=parseFloat($('#interval').value)||1;
   const cond = parseInt($('#grabCond').value,10);
   const body={libs,want,interval,cond, cond_val:$('#grabRow').value.trim(),
               include_nb:$('#grabNB').checked, ban:listItems('ban')};
@@ -6730,7 +6730,7 @@ function resetUiDefaults(){
   const setV = (sel, v)=>{ const el = $(sel); if(el) el.value = v; };
   const setC = (sel, v)=>{ const el = $(sel); if(el) el.checked = v; };
   setV('#grabCond', '1'); if(typeof grabSyncCond === 'function') grabSyncCond();
-  setV('#interval', '2');
+  setV('#interval', '1');
   setV('#cdEvery', '20'); setV('#cdMin', '6'); setV('#cdMax', '10');
   setC('#grabNB', false);
   setV('#grabRow', '');
