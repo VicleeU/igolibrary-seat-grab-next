@@ -3034,14 +3034,17 @@ def api_seatmap():
 
 @app.route("/appicon.png")
 def appicon():
-    """app 图标(header logo + favicon), 打包时由 build_app.sh 复制到同目录。"""
-    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "icon.png")
-    if os.path.exists(p):
-        with open(p, "rb") as f:
-            data = f.read()
-        resp = Response(data, mimetype="image/png")
-        resp.headers["Cache-Control"] = "public, max-age=86400"
-        return resp
+    """app 图标(header logo + favicon)。打包后在 app 同目录，源码目录则用 assets 里的原图。"""
+    here = os.path.dirname(os.path.abspath(__file__))
+    for p in (os.path.join(here, "icon.png"),
+              os.path.join(here, "assets", "icon1024.png"),
+              os.path.join(here, "icon1024.png")):
+        if os.path.exists(p):
+            with open(p, "rb") as f:
+                data = f.read()
+            resp = Response(data, mimetype="image/png")
+            resp.headers["Cache-Control"] = "public, max-age=86400"
+            return resp
     return Response("", status=404, mimetype="image/png")
 
 
@@ -6258,10 +6261,15 @@ async function wxLoad(verify){
     }
     const d = await api('/api/libs');
     wxLibs = (d && d.ok && d.libs) ? d.libs : [];
-    wxUiLibs();
     wxRender();
     wxLoadWindows();
-  }catch(e){}
+  }catch(e){
+    // 以前这里是空的 catch：里面一报错就静默变成「列表空白」，很难查
+    console.error('[wxLoad]', e);
+    const box = $('#wxLibList');
+    if(box) box.innerHTML = '<div class="hint" style="color:#c0392b">场馆列表加载失败：'
+      + (e && e.message ? e.message : e) + '（可点「返回」再进来重试）</div>';
+  }
 }
 
 async function wxPoll(){
